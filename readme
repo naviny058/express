@@ -1,0 +1,44 @@
+## Backend Express with chatgpt
+
+1️⃣ What problem are we solving?
+2️⃣ What entities (tables / collections) exist?
+3️⃣ What actions must the API support?
+Never let your server crash on user input
+
+200 → success
+
+201 → created
+
+400 → bad request
+
+401 → unauthorized
+
+403 → forbidden
+
+404 → not found
+
+500 → server error
+
+```js
+const jwt = require('jsonwebtoken')
+
+const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ message: 'Unauthorized' })
+  }
+
+  try {
+    const token = authHeader.split(' ')[1]
+    const decoded = jwt.verify(token, process.env.JWT_SECRET)
+    req.user = decoded
+    next()
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid token' })
+  }
+}
+
+module.exports = authMiddleware
+
+```
