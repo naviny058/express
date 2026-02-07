@@ -3,7 +3,10 @@
 1️⃣ What problem are we solving?
 2️⃣ What entities (tables / collections) exist?
 3️⃣ What actions must the API support?
+
+
 Never let your server crash on user input
+Never trust req.body
 
 200 → success
 
