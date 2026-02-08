@@ -1,11 +1,13 @@
 const express = require('express')
 const authRoute = require('./routes/auth.routes');
+const projectRoute = require('./routes/project.routes')
 const errorMiddleware = require('./middlewares/error.middleware');
 
 const app = express();
 
 app.use(express.json())
 
+app.use('/api/projects', projectRoute)
 app.use('/api/auth', authRoute)
 
 // Add a 404 handler
